@@ -51,6 +51,16 @@ With `--coverage`, Jest builds the coverage map before it calls any reporter's `
 
 Coverage for untested files is collected in that step, so `onRunComplete` of every reporter now starts after it.
 
+## Snapshots
+
+### Snapshot hints must be strings
+
+`toMatchSnapshot` and `toThrowErrorMatchingSnapshot` throw when the hint is not a string.
+
+```js
+expect(value).toMatchSnapshot({id: expect.any(Number)}, 'created user');
+```
+
 ## Module & Runtime Changes
 
 ### JSON imports need an import attribute
@@ -73,3 +83,4 @@ The resolver still handles everything your tests and source files load, includin
 
 - `SourceMapSupport#getCallsite` returns a plain object with `functionName`, `scriptName`, `lineNumber` and `columnNumber`, like [`util.getCallSites()`](https://nodejs.org/api/util.html#utilgetcallsitesframecount-options). Replace `getFileName()`, `getLineNumber()` and `getColumnNumber()` with `scriptName`, `lineNumber` and `columnNumber`.
 - `@jest/source-map` no longer exports `getCallsite`. Use `SourceMapSupport#getCallsite`. A mapped position reports a 1-indexed column.
+- `SnapshotState#clear` requires the test identity.
